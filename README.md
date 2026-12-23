@@ -15,7 +15,7 @@ and **approve or deny its requests from your phone**.
 
 ## Install
 
-1. Download `pocket-ping-0.1.1.vsix` from the [Releases page](https://github.com/huntster10/pocket-ping/releases).
+1. Download the install file: [pocket-ping-0.1.1.vsix](https://github.com/huntster10/pocket-ping/raw/main/download/pocket-ping-0.1.1.vsix).
 2. In VS Code, press `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`). A box opens at the top.
 3. Type `Install from VSIX` and press Enter.
 4. Pick the file you downloaded.
