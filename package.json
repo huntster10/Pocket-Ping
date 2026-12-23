@@ -1,0 +1,76 @@
+{
+  "name": "pocket-ping",
+  "displayName": "Pocket Ping",
+  "description": "Get iPhone pings from AI coding agents in VS Code (Claude Code first) and approve or deny their requests from your phone, using the free ntfy app.",
+  "version": "0.1.1",
+  "publisher": "pocket-ping",
+  "license": "Apache-2.0",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["AI", "Other"],
+  "keywords": ["claude code", "iphone", "notifications", "ntfy", "approve", "mcp"],
+  "repository": { "type": "git", "url": "https://github.com/huntster10/pocket-ping.git" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "extensionKind": ["ui", "workspace"],
+  "contributes": {
+    "commands": [
+      { "command": "pocketPing.setup", "title": "Pocket Ping: Set Up (start here)" },
+      { "command": "pocketPing.test", "title": "Pocket Ping: Send Test Ping to My Phone" },
+      { "command": "pocketPing.testApproval", "title": "Pocket Ping: Send Test Approve/Deny Ping" },
+      { "command": "pocketPing.installHooks", "title": "Pocket Ping: Connect to Claude Code" },
+      { "command": "pocketPing.removeHooks", "title": "Pocket Ping: Disconnect from Claude Code" },
+      { "command": "pocketPing.toggle", "title": "Pocket Ping: Turn Phone Pings On/Off" },
+      { "command": "pocketPing.copyMcpUrl", "title": "Pocket Ping: Copy MCP Address (for other AI agents)" },
+      { "command": "pocketPing.reset", "title": "Pocket Ping: Reset (make a new secret phone channel)" }
+    ],
+    "configuration": {
+      "title": "Pocket Ping",
+      "properties": {
+        "pocketPing.server": {
+          "type": "string",
+          "default": "https://ntfy.sh",
+          "description": "The ntfy server that carries pings to your phone. Leave this alone unless you run your own ntfy server."
+        },
+        "pocketPing.port": {
+          "type": "number",
+          "default": 47821,
+          "description": "Local port on this computer that AI agents use to talk to Pocket Ping. If you change it, run 'Connect to Claude Code' again."
+        },
+        "pocketPing.waitSeconds": {
+          "type": "number",
+          "default": 600,
+          "minimum": 15,
+          "maximum": 7200,
+          "description": "How many seconds to wait for your answer on the phone (600 = 10 minutes, 3600 = 1 hour, most allowed is 7200 = 2 hours). After this, the question just waits for you on the computer as usual."
+        },
+        "pocketPing.notifyOnFinish": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ping the phone when the AI agent finishes a task."
+        },
+        "pocketPing.approvals": {
+          "type": "boolean",
+          "default": true,
+          "description": "Send Approve/Deny pings when the agent asks permission to do something (run a command, edit a file)."
+        },
+        "pocketPing.questions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Send the agent's multiple-choice questions to the phone."
+        },
+        "pocketPing.linkFallback": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also put tappable answer links in the message text. Turn this on only if the buttons do not show up on your phone."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/run.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.0"
+  }
+}
